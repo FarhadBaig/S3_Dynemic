@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 - Page Not Found</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins', sans-serif;
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background:#0f172a;
+      color:white;
+      position:relative;
+    }
+
+    /* Animated Background */
+    .background{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      z-index:-2;
+    }
+
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(90px);
+      opacity:0.6;
+      animation:float 12s infinite ease-in-out alternate;
+    }
+
+    .circle1{
+      width:400px;
+      height:400px;
+      background:#7c3aed;
+      top:-100px;
+      left:-100px;
+    }
+
+    .circle2{
+      width:350px;
+      height:350px;
+      background:#06b6d4;
+      bottom:-100px;
+      right:-100px;
+      animation-delay:2s;
+    }
+
+    .circle3{
+      width:300px;
+      height:300px;
+      background:#ec4899;
+      top:40%;
+      left:50%;
+      transform:translate(-50%, -50%);
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      from{
+        transform:translateY(-20px) scale(1);
+      }
+      to{
+        transform:translateY(20px) scale(1.1);
+      }
+    }
+
+    /* Main Card */
+    .error-container{
+      width:90%;
+      max-width:650px;
+      text-align:center;
+      padding:55px 40px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter:blur(18px);
+      box-shadow:
+        0 8px 32px rgba(0,0,0,0.35),
+        inset 0 0 25px rgba(255,255,255,0.04);
+      animation:fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(25px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .error-code{
+      font-size:7rem;
+      font-weight:700;
+      line-height:1;
+      margin-bottom:15px;
+      background:linear-gradient(90deg,#ffffff,#c4b5fd,#67e8f9);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    h2{
+      font-size:2rem;
+      margin-bottom:15px;
+    }
+
+    p{
+      color:#d1d5db;
+      line-height:1.7;
+      font-size:1.05rem;
+      margin-bottom:35px;
+    }
+
+    /* Button */
+    .home-btn{
+      display:inline-block;
+      text-decoration:none;
+      padding:15px 34px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#8b5cf6,#06b6d4);
+      color:white;
+      font-weight:600;
+      transition:all 0.35s ease;
+      position:relative;
+      overflow:hidden;
+      box-shadow:0 10px 25px rgba(99,102,241,0.4);
+    }
+
+    .home-btn:hover{
+      transform:translateY(-4px) scale(1.03);
+      box-shadow:0 16px 35px rgba(99,102,241,0.55);
+    }
+
+    .home-btn::before{
+      content:"";
+      position:absolute;
+      top:0;
+      left:-120%;
+      width:100%;
+      height:100%;
+      background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.4),
+        transparent
+      );
+      transition:0.7s;
+    }
+
+    .home-btn:hover::before{
+      left:120%;
+    }
+
+    .emoji{
+      font-size:3rem;
+      margin-bottom:20px;
+      animation:bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-10px);
+      }
+    }
+
+    @media(max-width:768px){
+      .error-code{
+        font-size:5rem;
+      }
+
+      h2{
+        font-size:1.5rem;
+      }
+
+      .error-container{
+        padding:40px 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+  </div>
+
+  <div class="error-container">
+
+    <div class="emoji">⚠️</div>
+
+    <div class="error-code">404</div>
+
+    <h2>Page Not Found</h2>
+
+    <p>
+      The page or file you are looking for might have been removed,
+      renamed, or is temporarily unavailable.
+    </p>
+
+    <a href="index.html" class="home-btn">
+      ⬅ Back to Home
+    </a>
+
+  </div>
+
+</body>
+</html>
